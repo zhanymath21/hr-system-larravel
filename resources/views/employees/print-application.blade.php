@@ -6,27 +6,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Job Application Form - {{ $employee->full_name }}</title>
 
-    <!-- Menggunakan Google Font untuk Tampilan Lebih Profesional (Noto Sans Khmer) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;700&family=Battambang:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Noto+Sans+Khmer:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <style>
         @page {
-            margin: 15mm 15mm;
+            margin: 10mm 12mm;
             size: A4;
         }
 
+        :root {
+            --ink: #0b1220;
+            --ink-soft: #334155;
+            --muted: #64748b;
+            --line: #cbd5e1;
+            --line-soft: #e5e9f0;
+            --tint: #f8fafc;
+
+            --g-50: #ecfdf5;
+            --g-100: #d1fae5;
+            --g-200: #a7f3d0;
+            --g-300: #6ee7b7;
+            --g-400: #34d399;
+            --g-500: #10b981;
+            --g-600: #059669;
+            --g-700: #047857;
+            --g-800: #065f46;
+            --g-900: #064e3b;
+
+            --red-50: #fef2f2;
+            --red-100: #fee2e2;
+            --red-200: #fecaca;
+            --red-500: #ef4444;
+            --red-700: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
         body {
-            font-family: 'Battambang', 'Noto Sans Khmer', Arial, sans-serif;
-            font-size: 11px;
-            color: #1a1a1a;
-            background: #fff;
             margin: 0;
             padding: 0;
-            line-height: 1.5;
+            background: #fff;
+            color: var(--ink);
+            font-family: 'Kantumruy Pro', 'Noto Sans Khmer', 'Inter', Arial, sans-serif;
+            font-size: 10.5px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
@@ -46,79 +77,161 @@
 
             tr {
                 page-break-inside: avoid;
-                page-break-after: auto;
             }
         }
 
         .container {
             max-width: 210mm;
             margin: 0 auto;
-            padding: 10px;
+            padding: 4px;
         }
 
-        /* ── Header ── */
+        /* ─── HEADER ─── */
         .header {
+            position: relative;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #000;
-            padding-bottom: 15px;
+            gap: 16px;
+            padding: 20px 22px;
+            margin-bottom: 22px;
+            border-radius: 16px;
+            background:
+                radial-gradient(120% 140% at 0% 0%, rgba(16, 185, 129, 0.15) 0%, transparent 55%),
+                radial-gradient(120% 140% at 100% 100%, rgba(5, 150, 105, 0.10) 0%, transparent 55%),
+                linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+            border: 1px solid var(--g-100);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px rgba(5, 150, 105, 0.10);
         }
 
-        .header h1 {
-            font-size: 22px;
-            margin: 0;
-            text-align: center;
-            flex-grow: 1;
-            font-family: 'Khmer M1', 'Noto Sans Khmer', Arial, sans-serif;
-            font-weight: 700;
-            letter-spacing: 1px;
+        .header::before {
+            content: "";
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: 0;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--g-500), var(--g-600), var(--g-700));
         }
 
-        .logo {
+        .header .logo {
             width: 60px;
             height: 60px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--g-100);
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.15);
         }
 
-        .logo img {
+        .header .logo img {
             width: 100%;
             height: 100%;
             object-fit: contain;
+            padding: 7px;
         }
 
-        /* ── Personal Header (Title + Photo) ── */
+        .header .title-wrap {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--g-900);
+            line-height: 1.2;
+        }
+
+        .header .subtitle {
+            margin-top: 3px;
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--g-600);
+        }
+
+        .header .meta {
+            width: 60px;
+            text-align: right;
+            font-family: 'Inter', sans-serif;
+            font-size: 8.5px;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+
+        /* ─── SECTION TITLE ─── */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 22px 0 10px 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--g-800);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .section-title .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: linear-gradient(180deg, var(--g-500), var(--g-700));
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+        }
+
+        .section-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--g-200), transparent);
+        }
+
+        /* ─── PERSONAL HEADER ─── */
         .personal-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: 20px;
-            margin-bottom: 0;
+            margin-top: 6px;
+            margin-bottom: 4px;
         }
 
         .personal-header .section-title {
             margin: 0;
-            border-bottom: 2px solid #000;
-            flex-grow: 1;
-            padding-bottom: 5px;
-            font-size: 14px;
+            flex: 1;
         }
 
         .photo-box {
-            width: 85px;
-            height: 110px;
-            border: 1px solid #000;
+            width: 84px;
+            height: 108px;
+            margin-left: 14px;
+            border: 1.5px solid var(--g-200);
+            border-radius: 12px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--g-50) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 10px;
             text-align: center;
-            color: #666;
-            background: #fafafa;
-            margin-left: 15px;
-            position: relative;
-            top: 1px;
-            /* Menyatu dengan garis border tabel */
+            font-size: 9px;
+            color: var(--g-700);
+            font-weight: 500;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.12);
         }
 
         .photo-box img {
@@ -127,57 +240,80 @@
             object-fit: cover;
         }
 
-        /* ── Tables ── */
+        /* ─── TABLES ─── */
         table {
             width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 15px;
-            font-size: 11px;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 14px;
+            border: 1px solid var(--line-soft);
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 10.5px;
         }
 
-        th,
-        td {
-            border: 1px solid #000;
-            padding: 6px 8px;
+        td,
+        th {
+            padding: 8px 11px;
+            border-right: 1px solid var(--line-soft);
+            border-bottom: 1px solid var(--line-soft);
             vertical-align: middle;
         }
 
-        th {
-            background-color: #f2f2f2;
+        td:last-child,
+        th:last-child {
+            border-right: none;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:first-child th {
+            background: linear-gradient(180deg, var(--g-100), var(--g-200));
+            color: var(--g-900);
             font-weight: 700;
+            font-size: 10px;
             text-align: center;
+            letter-spacing: 0.4px;
+            border-bottom-color: var(--g-200);
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #fbfefc;
         }
 
         .form-label {
-            font-weight: 700;
-            background-color: #fafafa;
+            background: var(--g-50) !important;
+            color: var(--g-800);
+            font-weight: 600;
+            font-size: 10px;
             white-space: nowrap;
-            width: 15%;
+            border-right-color: var(--g-100) !important;
         }
 
-        /* ── Section Titles ── */
-        .section-title {
-            font-weight: 700;
-            font-size: 13px;
-            margin: 20px 0 8px 0;
-            padding: 4px 0;
-            border-bottom: 2px solid #000;
-            text-transform: uppercase;
-        }
-
-        /* ── Checkboxes ── */
+        /* ─── CHECKBOXES ─── */
         .checkbox-box {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 13px;
             height: 13px;
-            border: 1px solid #000;
+            border: 1.5px solid var(--line);
+            border-radius: 3.5px;
+            background: #fff;
             margin-right: 5px;
             vertical-align: middle;
-            font-size: 11px;
-            font-weight: bold;
-            background: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--g-700);
+            transition: all 0.15s ease;
+        }
+
+        .checkbox-checked {
+            border-color: var(--g-500);
+            background: var(--g-100);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.12);
         }
 
         .checkbox-checked::before {
@@ -185,57 +321,186 @@
             line-height: 1;
         }
 
-        /* ── Signatures ── */
+        /* ─── PILL TOGGLES (for dependent support column) ─── */
+        .pill-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            border: 1px solid var(--line-soft);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 600;
+            color: var(--muted);
+            background: transparent;
+            border: 1px solid transparent;
+            line-height: 1;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .pill .dot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            font-size: 8px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .pill-yes.active {
+            background: linear-gradient(180deg, var(--g-500), var(--g-600));
+            color: #fff;
+            border-color: var(--g-600);
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+        }
+
+        .pill-yes.active .dot {
+            background: #fff;
+            color: var(--g-700);
+        }
+
+        .pill-no.active {
+            background: linear-gradient(180deg, #ef4444, #b91c1c);
+            color: #fff;
+            border-color: #b91c1c;
+            box-shadow: 0 2px 6px rgba(185, 28, 28, 0.35);
+        }
+
+        .pill-no.active .dot {
+            background: #fff;
+            color: var(--red-700);
+        }
+
+        /* Gender pill variant (compact) */
+        .gender-pill-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            border: 1px solid var(--line-soft);
+        }
+
+        .gender-pill {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 600;
+            color: var(--muted);
+            background: transparent;
+            border: 1px solid transparent;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .gender-pill.male.active {
+            background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+            color: #fff;
+            border-color: #1d4ed8;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+        }
+
+        .gender-pill.female.active {
+            background: linear-gradient(180deg, #ec4899, #be185d);
+            color: #fff;
+            border-color: #be185d;
+            box-shadow: 0 2px 6px rgba(190, 24, 93, 0.35);
+        }
+
+        /* ─── SIGNATURES ─── */
         .signatures {
             display: flex;
-            justify-content: space-between;
-            margin-top: 40px;
+            gap: 18px;
+            margin-top: 28px;
             page-break-inside: avoid;
-            padding: 0 20px;
         }
 
         .signature-box {
-            width: 40%;
-            text-align: center;
+            flex: 1;
+            position: relative;
+            padding: 18px 16px 14px;
+            border-radius: 14px;
+            background:
+                radial-gradient(100% 100% at 0% 0%, rgba(16, 185, 129, 0.06) 0%, transparent 60%),
+                linear-gradient(180deg, #ffffff 0%, #f6fef9 100%);
+            border: 1px solid var(--g-100);
+            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.08);
+        }
+
+        .signature-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 18px;
+            right: 18px;
+            height: 3px;
+            border-radius: 0 0 3px 3px;
+            background: linear-gradient(90deg, var(--g-500), var(--g-700));
+            opacity: 0.8;
         }
 
         .signature-title {
+            text-align: center;
+            font-size: 10.5px;
             font-weight: 700;
-            font-size: 12px;
-            margin-bottom: 10px;
+            color: var(--g-800);
+            letter-spacing: 0.4px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
         }
 
         .signature-details {
             display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
+            gap: 12px;
+            margin-bottom: 12px;
         }
 
         .signature-col {
-            width: 48%;
+            flex: 1;
         }
 
         .signature-label {
-            font-size: 10px;
+            font-size: 8.5px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0.3px;
             margin-bottom: 5px;
-            color: #444;
+            text-transform: uppercase;
         }
 
         .signature-line {
-            border-bottom: 1px dotted #000;
-            height: 60px;
-            margin-bottom: 5px;
+            height: 56px;
+            border-bottom: 1.5px dashed var(--g-200);
+            margin-bottom: 4px;
         }
 
         .fingerprint-box {
-            border: 1.5px dashed #000;
-            height: 60px;
+            height: 56px;
+            border: 1.5px dashed var(--g-200);
+            border-radius: 10px;
+            background: #fff;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: #fafafa;
-            border-radius: 4px;
+            color: var(--g-700);
+            font-size: 8.5px;
+            font-weight: 500;
             overflow: hidden;
         }
 
@@ -246,61 +511,150 @@
         }
 
         .fingerprint-icon {
-            font-size: 24px;
-            color: #888;
-            margin-bottom: 2px;
+            font-size: 18px;
+            color: var(--g-500);
+            margin-bottom: 1px;
         }
 
-        /* ── Footer ── */
+        .signature-name {
+            text-align: center;
+            font-weight: 700;
+            color: var(--g-900);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .signature-date {
+            text-align: center;
+            font-size: 9.5px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* ─── FOOTER ─── */
         .footer-note {
-            font-size: 10px;
-            margin-top: 25px;
+            margin-top: 20px;
+            padding: 12px 16px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--g-50) 100%);
+            border: 1px solid var(--g-100);
+            border-left: 3px solid var(--g-500);
+            border-radius: 0 10px 10px 0;
+            font-size: 9.5px;
+            line-height: 1.75;
+            color: var(--ink-soft);
             text-align: justify;
-            color: #333;
-            line-height: 1.6;
         }
 
         .print-timestamp {
-            margin-top: 30px;
-            font-size: 9px;
-            color: #999;
+            margin-top: 18px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line-soft);
+            font-family: 'Inter', sans-serif;
+            font-size: 8.5px;
+            letter-spacing: 0.4px;
+            color: var(--muted);
             text-align: right;
-            border-top: 1px solid #ddd;
-            padding-top: 5px;
+        }
+
+        /* ─── TOOLBAR ─── */
+        .toolbar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--g-100);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(5, 150, 105, 0.18);
+        }
+
+        .toolbar .name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--g-800);
+            padding-right: 6px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .toolbar button {
+            border: none;
+            padding: 9px 15px;
+            border-radius: 9px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .toolbar .btn-print {
+            background: linear-gradient(135deg, var(--g-500), var(--g-700));
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .toolbar .btn-print:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+        }
+
+        .toolbar .btn-close {
+            background: var(--tint);
+            color: var(--ink-soft);
+            padding: 9px 12px;
+        }
+
+        .toolbar .btn-close:hover {
+            background: var(--line-soft);
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        .muted {
+            color: var(--muted);
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Floating Print Button -->
-    <div class="no-print"
-        style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; gap: 10px; align-items: center;">
-        <span style="font-size: 13px; font-weight: bold; color: #333;">{{ $employee->full_name }}</span>
-        <button onclick="window.print()"
-            style="background: #16a34a; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;">
-            🖨️ Print / PDF
-        </button>
-        <button onclick="window.close()"
-            style="background: #e5e7eb; color: #333; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px;">
-            ✕
-        </button>
+    <div class="toolbar no-print">
+        <span class="name">{{ $employee->full_name }}</span>
+        <button class="btn-print" onclick="window.print()">🖨️ Print / PDF</button>
+        <button class="btn-close" onclick="window.close()">✕</button>
     </div>
 
     <div class="container">
 
-        {{-- ═══════════════════════ HEADER ═══════════════════════ --}}
+        {{-- ═════════════════ HEADER ═════════════════ --}}
         <div class="header">
             <div class="logo">
                 <img src="{{ asset('images/logo.png') }}" alt="Company Logo">
             </div>
-            <h1>ប្រវត្តិរូបដាក់ពាក្យ</h1>
-            <div style="width: 60px;"></div> {{-- Spacer --}}
+            <div class="title-wrap">
+                <h1>ប្រវត្តិរូបដាក់ពាក្យ</h1>
+                <div class="subtitle">Job Application Form</div>
+            </div>
+            <div class="meta">
+                <div>ID</div>
+                <div style="color: var(--g-800); font-weight: 700;">{{ $employee->employee_id }}</div>
+            </div>
         </div>
 
-        {{-- ═══════════════════════ PERSONAL INFO ═══════════════════════ --}}
+        {{-- ═════════════════ PERSONAL INFO ═════════════════ --}}
         <div class="personal-header">
-            <div class="section-title">ព័ត៌មានផ្ទាល់ខ្លួន</div>
+            <div class="section-title"><span class="num">01</span> ព័ត៌មានផ្ទាល់ខ្លួន</div>
             <div class="photo-box">
                 @if ($employee->profile_photo)
                     <img src="{{ route('employees.photo', $employee) }}" alt="Photo">
@@ -412,8 +766,8 @@
             </tr>
         </table>
 
-        {{-- ═══════════════════════ EMERGENCY CONTACT ═══════════════════════ --}}
-        <div class="section-title">ព័ត៌មានទាក់ទងសង្គ្រោះបន្ទាន់ / អ្នកធានា</div>
+        {{-- ═════════════════ EMERGENCY CONTACT ═════════════════ --}}
+        <div class="section-title"><span class="num">02</span> ព័ត៌មានទាក់ទងសង្គ្រោះបន្ទាន់ / អ្នកធានា</div>
         <table>
             @php $contacts = $employee->emergencyContacts->take(2); @endphp
             @forelse ($contacts as $c)
@@ -426,27 +780,21 @@
                     <td colspan="3">{{ $c->phone_number }}</td>
                 </tr>
             @empty
-                <tr>
-                    <td class="form-label">ឈ្មោះ:</td>
-                    <td></td>
-                    <td class="form-label">ត្រូវជា:</td>
-                    <td></td>
-                    <td class="form-label">លេខទូរស័ព្ទ:</td>
-                    <td colspan="3"></td>
-                </tr>
-                <tr>
-                    <td class="form-label">ឈ្មោះ:</td>
-                    <td></td>
-                    <td class="form-label">ត្រូវជា:</td>
-                    <td></td>
-                    <td class="form-label">លេខទូរស័ព្ទ:</td>
-                    <td colspan="3"></td>
-                </tr>
+                @for ($i = 0; $i < 2; $i++)
+                    <tr>
+                        <td class="form-label">ឈ្មោះ:</td>
+                        <td></td>
+                        <td class="form-label">ត្រូវជា:</td>
+                        <td></td>
+                        <td class="form-label">លេខទូរស័ព្ទ:</td>
+                        <td colspan="3"></td>
+                    </tr>
+                @endfor
             @endforelse
         </table>
 
-        {{-- ═══════════════════════ EDUCATION ═══════════════════════ --}}
-        <div class="section-title">ការសិក្សា</div>
+        {{-- ═════════════════ EDUCATION ═════════════════ --}}
+        <div class="section-title"><span class="num">03</span> ការសិក្សា</div>
         <table>
             <tr>
                 <th style="width: 20%;">បឋមសិក្សា</th>
@@ -455,16 +803,16 @@
                 <th colspan="3">បរិញ្ញាបត្រ / ជំនាញ</th>
             </tr>
             <tr>
-                <td style="text-align: center;">
+                <td class="center">
                     <span class="checkbox-box {{ $employee->primary_school_years ? 'checkbox-checked' : '' }}"></span>
                     {{ $employee->primary_school_years ?: '1 2 3 4 5 6' }}
                 </td>
-                <td style="text-align: center;">
+                <td class="center">
                     <span
                         class="checkbox-box {{ $employee->secondary_school_years ? 'checkbox-checked' : '' }}"></span>
                     {{ $employee->secondary_school_years ?: '7 8 9' }}
                 </td>
-                <td style="text-align: center;">
+                <td class="center">
                     <span class="checkbox-box {{ $employee->high_school_years ? 'checkbox-checked' : '' }}"></span>
                     {{ $employee->high_school_years ?: '10 11 12' }}
                 </td>
@@ -492,8 +840,8 @@
             </tr>
         </table>
 
-        {{-- ═══════════════════════ LANGUAGES ═══════════════════════ --}}
-        <div class="section-title">អក្សរសាស្ត្រដែលអាចប្រើបាន</div>
+        {{-- ═════════════════ LANGUAGES ═════════════════ --}}
+        <div class="section-title"><span class="num">04</span> អក្សរសាស្ត្រដែលអាចប្រើបាន</div>
         <table>
             <tr>
                 <td class="form-label" style="width: 15%;">ភាសាកំណើត:</td>
@@ -503,8 +851,8 @@
             </tr>
         </table>
 
-        {{-- ═══════════════════════ WORK EXPERIENCE ═══════════════════════ --}}
-        <div class="section-title">ការងារដែលធ្លាប់បំពេញកន្លងមក</div>
+        {{-- ═════════════════ WORK EXPERIENCE ═════════════════ --}}
+        <div class="section-title"><span class="num">05</span> ការងារដែលធ្លាប់បំពេញកន្លងមក</div>
         <table>
             <tr>
                 <th style="width: 5%;">ល.រ</th>
@@ -514,16 +862,16 @@
             </tr>
             @forelse ($employee->workExperiences->take(3) as $exp)
                 <tr>
-                    <td style="text-align: center;">{{ $loop->iteration }}</td>
+                    <td class="center">{{ $loop->iteration }}</td>
                     <td>{{ $exp->company_name }}</td>
                     <td>{{ $exp->position ?: '—' }}</td>
-                    <td style="text-align: center;">{{ $exp->start_date?->format('m/Y') ?? '—' }} -
+                    <td class="center nowrap">{{ $exp->start_date?->format('m/Y') ?? '—' }} —
                         {{ $exp->end_date?->format('m/Y') ?? 'បច្ចុប្បន្ន' }}</td>
                 </tr>
             @empty
                 @for ($i = 1; $i <= 3; $i++)
                     <tr>
-                        <td style="text-align: center;">{{ $i }}</td>
+                        <td class="center">{{ $i }}</td>
                         <td>&nbsp;</td>
                         <td></td>
                         <td></td>
@@ -532,26 +880,26 @@
             @endforelse
         </table>
 
-        {{-- ═══════════════════════ MARITAL STATUS ═══════════════════════ --}}
-        <div class="section-title">ស្ថានភាពគ្រួសារ</div>
+        {{-- ═════════════════ MARITAL STATUS ═════════════════ --}}
+        <div class="section-title"><span class="num">06</span> ស្ថានភាពគ្រួសារ</div>
         <table>
             <tr>
-                <td style="width: 25%; text-align: center;">
+                <td class="center" style="width: 25%;">
                     <span
                         class="checkbox-box {{ $employee->marital_status === 'single' ? 'checkbox-checked' : '' }}"></span>
                     នៅលីវ
                 </td>
-                <td style="width: 25%; text-align: center;">
+                <td class="center" style="width: 25%;">
                     <span
                         class="checkbox-box {{ $employee->marital_status === 'married' ? 'checkbox-checked' : '' }}"></span>
                     លោក/លោកស្រី
                 </td>
-                <td style="width: 25%; text-align: center;">
+                <td class="center" style="width: 25%;">
                     <span
                         class="checkbox-box {{ in_array($employee->marital_status, ['widowed', 'divorced']) ? 'checkbox-checked' : '' }}"></span>
                     ពោះម៉ាយ
                 </td>
-                <td style="width: 25%; text-align: center;">
+                <td class="center" style="width: 25%;">
                     <span
                         class="checkbox-box {{ $employee->marital_status === 'other' ? 'checkbox-checked' : '' }}"></span>
                     ផ្សេងៗ
@@ -559,7 +907,7 @@
             </tr>
         </table>
 
-        {{-- ═══════════════════════ DEPENDENTS ═══════════════════════ --}}
+        {{-- ═════════════════ DEPENDENTS ═════════════════ --}}
         <table style="margin-top: 0;">
             <tr>
                 <th style="width: 20%;">ឈ្មោះពេញ</th>
@@ -572,39 +920,51 @@
             @forelse ($employee->dependents->take(5) as $index => $dep)
                 <tr>
                     <td>{{ $index + 1 }}. {{ $dep->dependent_name }}</td>
-                    <td style="text-align: center;">
-                        <span class="checkbox-box {{ $dep->gender === 'male' ? 'checkbox-checked' : '' }}"></span>
-                        ប្រុស
-                        <span class="checkbox-box {{ $dep->gender === 'female' ? 'checkbox-checked' : '' }}"
-                            style="margin-left: 5px;"></span> ស្រី
+                    <td class="center">
+                        <div class="gender-pill-group">
+                            <span class="gender-pill male {{ $dep->gender === 'male' ? 'active' : '' }}">ប្រុស</span>
+                            <span
+                                class="gender-pill female {{ $dep->gender === 'female' ? 'active' : '' }}">ស្រី</span>
+                        </div>
                     </td>
-                    <td style="text-align: center;">{{ $dep->date_of_birth?->format('d/m/Y') }}</td>
+                    <td class="center nowrap">{{ $dep->date_of_birth?->format('d/m/Y') }}</td>
                     <td>{{ $dep->address }}</td>
                     <td>{{ $dep->occupation ?: '—' }}</td>
-                    <td style="text-align: center;">
-                        <span
-                            class="checkbox-box {{ $dep->is_financially_dependent ? 'checkbox-checked' : '' }}"></span>
-                        គាំទ្រ
-                        <span class="checkbox-box {{ !$dep->is_financially_dependent ? 'checkbox-checked' : '' }}"
-                            style="margin-left: 5px;"></span> មិនគាំទ្រ
+                    <td class="center">
+                        <div class="pill-group">
+                            <span class="pill pill-yes {{ $dep->is_financially_dependent ? 'active' : '' }}">
+                                <span class="dot">✓</span> គាំទ្រ
+                            </span>
+                            <span class="pill pill-no {{ !$dep->is_financially_dependent ? 'active' : '' }}">
+                                <span class="dot">✕</span> មិនគាំទ្រ
+                            </span>
+                        </div>
                     </td>
                 </tr>
             @empty
                 @for ($i = 1; $i <= 2; $i++)
                     <tr>
                         <td>{{ $i }}. ឈ្មោះ ៖</td>
-                        <td style="text-align: center;"><span class="checkbox-box"></span> ប្រុស <span
-                                class="checkbox-box" style="margin-left: 5px;"></span> ស្រី</td>
+                        <td class="center">
+                            <div class="gender-pill-group">
+                                <span class="gender-pill male">ប្រុស</span>
+                                <span class="gender-pill female">ស្រី</span>
+                            </div>
+                        </td>
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td style="text-align: center;"><span class="checkbox-box"></span> គាំទ្រ <span
-                                class="checkbox-box" style="margin-left: 5px;"></span> មិនគាំទ្រ</td>
+                        <td class="center">
+                            <div class="pill-group">
+                                <span class="pill pill-yes"><span class="dot">✓</span> គាំទ្រ</span>
+                                <span class="pill pill-no"><span class="dot">✕</span> មិនគាំទ្រ</span>
+                            </div>
+                        </td>
                     </tr>
                 @endfor
             @endforelse
             <tr>
-                <td colspan="6" style="font-size: 10px; padding: 6px;">
+                <td colspan="6" style="font-size: 9.5px; padding: 7px 11px;">
                     តើបុគ្គលនោះ មានចំណូលផ្ទាល់ខ្លួនឬទេ?
                     មាន <span
                         class="checkbox-box {{ optional($employee->dependents->first())->has_own_income ? 'checkbox-checked' : '' }}"></span>
@@ -614,8 +974,8 @@
             </tr>
         </table>
 
-        {{-- ═══════════════════════ CURRENT ADDRESS ═══════════════════════ --}}
-        <div class="section-title">អាសយដ្ឋានបច្ចុប្បន្ន</div>
+        {{-- ═════════════════ CURRENT ADDRESS ═════════════════ --}}
+        <div class="section-title"><span class="num">07</span> អាសយដ្ឋានបច្ចុប្បន្ន</div>
         <table>
             <tr>
                 <td class="form-label" style="width: 10%;">ផ្ទះលេខ:</td>
@@ -635,25 +995,25 @@
             </tr>
         </table>
 
-        {{-- ═══════════════════════ FOOTER NOTE ═══════════════════════ --}}
+        {{-- ═════════════════ FOOTER NOTE ═════════════════ --}}
         <div class="footer-note">
             ប្រសិនបើការធានានេះ ពិតជាត្រឹមត្រូវ និងគោរពតាមលក្ខខណ្ឌរបស់ក្រុមហ៊ុន។
             ខ្ញុំបានព្រមព្រៀងដោយស្ម័គ្រចិត្តក្នុងការផ្តល់ព័ត៌មានខាងលើនេះ។
             សូមទទួលខុសត្រូវចំពោះព័ត៌មានទាំងអស់។
         </div>
 
-        {{-- ═══════════════════════ SIGNATURES ═══════════════════════ --}}
+        {{-- ═════════════════ SIGNATURES ═════════════════ --}}
         <div class="signatures">
             {{-- Applicant --}}
             <div class="signature-box">
-                <div class="signature-title">ហត្ថលេខា និង ឈ្មោះអ្នកសុំការងារ</div>
+                <div class="signature-title">ហត្ថលេខា អ្នកសុំការងារ</div>
                 <div class="signature-details">
                     <div class="signature-col">
-                        <div class="signature-label">ហត្ថលេខា (Signature)</div>
+                        <div class="signature-label">Signature</div>
                         <div class="signature-line"></div>
                     </div>
                     <div class="signature-col">
-                        <div class="signature-label">ស្នាមមេដៃ (Fingerprint)</div>
+                        <div class="signature-label">Fingerprint</div>
                         <div class="fingerprint-box">
                             @if ($employee->fingerprint_image)
                                 <img src="{{ route('employees.fingerprint', $employee) }}" alt="Fingerprint">
@@ -664,20 +1024,20 @@
                         </div>
                     </div>
                 </div>
-                <div style="font-weight: bold; margin-bottom: 4px;">{{ $employee->full_name }}</div>
-                <div>ថ្ងៃទី........ ខែ........ ឆ្នាំ........</div>
+                <div class="signature-name">{{ $employee->full_name }}</div>
+                <div class="signature-date">ថ្ងៃទី........ ខែ........ ឆ្នាំ........</div>
             </div>
 
             {{-- Guarantor --}}
             <div class="signature-box">
-                <div class="signature-title">ហត្ថលេខា និង ឈ្មោះអ្នកធានា</div>
+                <div class="signature-title">ហត្ថលេខា អ្នកធានា</div>
                 <div class="signature-details">
                     <div class="signature-col">
-                        <div class="signature-label">ហត្ថលេខា (Signature)</div>
+                        <div class="signature-label">Signature</div>
                         <div class="signature-line"></div>
                     </div>
                     <div class="signature-col">
-                        <div class="signature-label">ស្នាមមេដៃ (Fingerprint)</div>
+                        <div class="signature-label">Fingerprint</div>
                         <div class="fingerprint-box">
                             @if ($employee->guarantor_fingerprint_image)
                                 <img src="{{ route('employees.guarantor-fingerprint', $employee) }}"
@@ -689,13 +1049,12 @@
                         </div>
                     </div>
                 </div>
-                <div style="font-weight: bold; margin-bottom: 4px;">
+                <div class="signature-name">
                     {{ $employee->guarantor_name ?: '........................................' }}</div>
-                <div>ថ្ងៃទី........ ខែ........ ឆ្នាំ........</div>
+                <div class="signature-date">ថ្ងៃទី........ ខែ........ ឆ្នាំ........</div>
             </div>
         </div>
 
-        {{-- Print timestamp --}}
         <div class="print-timestamp">
             Printed on {{ now()->format('d M Y H:i') }} — ID: {{ $employee->employee_id }}
         </div>
