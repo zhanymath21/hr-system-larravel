@@ -321,7 +321,7 @@
             line-height: 1;
         }
 
-        /* ─── PILL TOGGLES (for dependent support column) ─── */
+        /* ─── PILL TOGGLES ─── */
         .pill-group {
             display: inline-flex;
             align-items: center;
@@ -385,7 +385,7 @@
             color: var(--red-700);
         }
 
-        /* Gender pill variant (compact) */
+        /* Gender pill */
         .gender-pill-group {
             display: inline-flex;
             align-items: center;
@@ -556,7 +556,7 @@
             text-align: right;
         }
 
-        /* ─── TOOLBAR ─── */
+        /* ─── FLOATING TOOLBAR ─── */
         .toolbar {
             position: fixed;
             top: 20px;
@@ -564,7 +564,7 @@
             z-index: 1000;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             padding: 10px 12px;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px);
@@ -581,24 +581,49 @@
             font-family: 'Inter', sans-serif;
         }
 
-        .toolbar button {
+        .toolbar button,
+        .toolbar a.btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             border: none;
-            padding: 9px 15px;
+            padding: 9px 14px;
             border-radius: 9px;
             font-family: 'Inter', sans-serif;
             font-weight: 600;
             font-size: 12.5px;
             cursor: pointer;
+            text-decoration: none;
             transition: all 0.2s ease;
         }
 
+        .toolbar button svg,
+        .toolbar a.btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
         .toolbar .btn-print {
+            background: #ffffff;
+            color: var(--g-700);
+            border: 1px solid var(--g-200);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
+
+        .toolbar .btn-print:hover {
+            background: var(--g-50);
+            border-color: var(--g-300);
+            transform: translateY(-1px);
+        }
+
+        .toolbar .btn-download {
             background: linear-gradient(135deg, var(--g-500), var(--g-700));
             color: #fff;
             box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
         }
 
-        .toolbar .btn-print:hover {
+        .toolbar .btn-download:hover {
             transform: translateY(-1px);
             box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
         }
@@ -629,10 +654,27 @@
 
 <body>
 
+    {{-- ═════════════════ FLOATING TOOLBAR ═════════════════ --}}
     <div class="toolbar no-print">
         <span class="name">{{ $employee->full_name }}</span>
-        <button class="btn-print" onclick="window.print()">🖨️ Print / PDF</button>
-        <button class="btn-close" onclick="window.close()">✕</button>
+
+        <button type="button" class="btn-print" onclick="window.print()" title="Print or Save as PDF">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659" />
+            </svg>
+            Print
+        </button>
+
+        <button type="button" class="btn-download" onclick="downloadPDF()" title="Download as PDF">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            Download PDF
+        </button>
+
+        <button type="button" class="btn-close" onclick="window.close()" title="Close">✕</button>
     </div>
 
     <div class="container">
@@ -697,7 +739,6 @@
                         'Vietnamese' => 'វៀតណាម',
                         'Cham' => 'ចាម',
                         'Indian' => 'ឥណ្ឌា',
-                        'Indian' => 'ម៉ាលេស៊ី',
                         default => $employee->ethnicity ?? '—',
                     } }}
                 </td>
@@ -1005,7 +1046,6 @@
 
         {{-- ═════════════════ SIGNATURES ═════════════════ --}}
         <div class="signatures">
-            {{-- Applicant --}}
             <div class="signature-box">
                 <div class="signature-title">ហត្ថលេខា អ្នកសុំការងារ</div>
                 <div class="signature-details">
@@ -1029,7 +1069,6 @@
                 <div class="signature-date">ថ្ងៃទី........ ខែ........ ឆ្នាំ........</div>
             </div>
 
-            {{-- Guarantor --}}
             <div class="signature-box">
                 <div class="signature-title">ហត្ថលេខា អ្នកធានា</div>
                 <div class="signature-details">
@@ -1060,6 +1099,23 @@
             Printed on {{ now()->format('d M Y H:i') }} — ID: {{ $employee->employee_id }}
         </div>
     </div>
+
+    {{-- ═════════════════ DOWNLOAD PDF SCRIPT ═════════════════ --}}
+    <script>
+        function downloadPDF() {
+            // Set title sementara agar nama file PDF rapi (bukan URL)
+            const originalTitle = document.title;
+            document.title = 'Job Application - {{ $employee->employee_id }} - {{ $employee->full_name }}';
+
+            // Trigger dialog "Save as PDF" / Print
+            window.print();
+
+            // Kembalikan title setelah print dialog selesai
+            setTimeout(() => {
+                document.title = originalTitle;
+            }, 1000);
+        }
+    </script>
 
 </body>
 

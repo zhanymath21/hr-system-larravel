@@ -13,6 +13,7 @@ class OrganizationSeeder extends Seeder
 {
     public function run(): void
     {
+        /* ---------- Companies ---------- */
         $company = Company::firstOrCreate(
             ['code' => 'HQ'],
             [
@@ -24,7 +25,6 @@ class OrganizationSeeder extends Seeder
             ]
         );
 
-        // Additional company
         $plantation = Company::firstOrCreate(
             ['code' => 'PLT'],
             [
@@ -38,34 +38,38 @@ class OrganizationSeeder extends Seeder
 
         /* ---------- Offices ---------- */
         $offices = [
-            ['company_id' => $company->id,    'name' => 'Phnom Penh HQ',        'code' => 'PNP-HQ',  'type' => 'head_office', 'province' => 'Phnom Penh'],
-            ['company_id' => $company->id,    'name' => 'Siem Reap Branch',     'code' => 'SR-BR',   'type' => 'branch',      'province' => 'Siem Reap'],
-            ['company_id' => $company->id,    'name' => 'Battambang Branch',    'code' => 'BB-BR',   'type' => 'branch',      'province' => 'Battambang'],
-            ['company_id' => $plantation->id, 'name' => 'Mondulkiri Plantation', 'code' => 'MDK-PLT', 'type' => 'plantation',  'province' => 'Mondulkiri'],
+            ['company_id' => $company->id,    'name' => 'DT HQ',  'code' => 'DT-HQ', 'type' => 'head_office', 'province' => 'DT'],
+            ['company_id' => $company->id,    'name' => 'Div 1',  'code' => 'Div-1', 'type' => 'branch',      'province' => 'Div 1'],
+            ['company_id' => $company->id,    'name' => 'Div 2',  'code' => 'Div-2', 'type' => 'branch',      'province' => 'Div 2'],
+            ['company_id' => $plantation->id, 'name' => 'Div 3',  'code' => 'Div-3', 'type' => 'plantation',  'province' => 'Div 3'],
+            ['company_id' => $plantation->id, 'name' => 'Div 4',  'code' => 'Div-4', 'type' => 'plantation',  'province' => 'Div 4'],
+            ['company_id' => $plantation->id, 'name' => 'Div 5',  'code' => 'Div-5', 'type' => 'plantation',  'province' => 'Div 5'],
+            ['company_id' => $plantation->id, 'name' => 'Div 6',  'code' => 'Div-6', 'type' => 'plantation',  'province' => 'Div 6'],
         ];
         foreach ($offices as $o) {
-            Office::firstOrCreate(['company_id' => $o['company_id'], 'code' => $o['code']], $o);
+            Office::firstOrCreate(
+                ['company_id' => $o['company_id'], 'code' => $o['code']],
+                $o
+            );
         }
 
-        /* ---------- Departments (per company) ---------- */
+        /* ---------- Departments (per company) ----------
+         | Format: [name, code, parent_code|null]
+         | Parent harus muncul SEBELUM child-nya.
+         */
         $deptTree = [
-            // company_code => [ [name, code, parent_code|null], ... ]
             'HQ' => [
-                ['Human Resources', 'HR', null],
-                ['Finance & Accounting', 'FIN', null],
-                ['Sales & Marketing', 'SAL', null],
-                ['Operations', 'OPS', null],
-                ['Information Technology', 'IT', null],
-                ['Administration', 'ADM', null],
-                ['Recruitment', 'REC', 'HR'],
-                ['Payroll', 'PAY', 'HR'],
-                ['Logistics', 'LOG', 'OPS'],
+                ['Human Resources',        'HR',      null],
+                ['Finance & Accounting',   'FIN',     null],
+                ['Information Technology', 'IT',      null],
+                ['Technical',              'TEC',     null],
             ],
             'PLT' => [
-                ['Plantation Operations', 'PLT-OPS', null],
-                ['Harvesting', 'PLT-HAR', 'PLT-OPS'],
-                ['Processing', 'PLT-PRO', 'PLT-OPS'],
-                ['Maintenance', 'PLT-MNT', 'PLT-OPS'],
+                ['Plantation Operations',  'PLT-OPS', null],
+                ['Plantation',             'PLT-PLA', 'PLT-OPS'],
+                ['Technical',              'PLT-TEC', 'PLT-OPS'],
+                ['Processing',             'PLT-PRO', 'PLT-OPS'],
+                ['Maintenance',            'PLT-MNT', 'PLT-OPS'],
             ],
         ];
 
@@ -88,19 +92,19 @@ class OrganizationSeeder extends Seeder
 
         /* ---------- Job Grades ---------- */
         $grades = [
-            ['G1', 1, 'Staff',              200,   500],
-            ['G2', 2, 'Senior Staff',       500,   900],
-            ['G3', 3, 'Supervisor',         900,  1500],
-            ['G4', 4, 'Manager',           1500,  2500],
-            ['G5', 5, 'Senior Manager',    2500,  4000],
-            ['G6', 6, 'Director',          4000,  8000],
-            ['G7', 7, 'Executive',         8000, 20000],
+            ['G1', 1, 'Staff',          200,   500],
+            ['G2', 2, 'Senior Staff',   500,   900],
+            ['G3', 3, 'Supervisor',     900,  1500],
+            ['G4', 4, 'Manager',       1500,  2500],
+            ['G5', 5, 'Senior Manager', 2500,  4000],
+            ['G6', 6, 'Director',      4000,  8000],
+            ['G7', 7, 'Executive',     8000, 20000],
         ];
         $gradeIndex = [];
         foreach ($grades as [$code, $level, $name, $min, $max]) {
             $g = JobGrade::firstOrCreate(['code' => $code], [
-                'name' => $name,
-                'level' => $level,
+                'name'       => $name,
+                'level'      => $level,
                 'min_salary' => $min,
                 'max_salary' => $max,
                 'is_active'  => true,
@@ -108,36 +112,63 @@ class OrganizationSeeder extends Seeder
             $gradeIndex[$code] = $g->id;
         }
 
-        /* ---------- Positions ---------- */
+        /* ---------- Positions ----------
+         | Format: [companyCode, deptCode, name, posCode, gradeCode]
+         */
         $positions = [
-            // HQ departments
-            ['HQ', 'HR',  'HR Manager',              'HR-MGR',    'G4'],
-            ['HQ', 'HR',  'HR Officer',              'HR-OFF',    'G2'],
-            ['HQ', 'HR',  'Recruitment Officer',     'REC-OFF',   'G2'],
-            ['HQ', 'FIN', 'Finance Manager',         'FIN-MGR',   'G4'],
-            ['HQ', 'FIN', 'Accountant',              'ACC',       'G2'],
-            ['HQ', 'SAL', 'Sales Manager',           'SAL-MGR',   'G4'],
-            ['HQ', 'SAL', 'Sales Executive',         'SAL-EXE',   'G2'],
-            ['HQ', 'SAL', 'Marketing Officer',       'MKT-OFF',   'G2'],
-            ['HQ', 'OPS', 'Operations Manager',      'OPS-MGR',   'G4'],
-            ['HQ', 'OPS', 'Logistics Officer',       'LOG-OFF',   'G2'],
-            ['HQ', 'IT',  'IT Manager',              'IT-MGR',    'G4'],
-            ['HQ', 'IT',  'Software Developer',      'DEV',       'G3'],
-            ['HQ', 'IT',  'System Administrator',    'SYS-ADM',   'G2'],
-            ['HQ', 'ADM', 'Administrative Assistant', 'ADM-ASST',  'G1'],
-            ['HQ', 'ADM', 'Receptionist',            'ADM-REC',   'G1'],
-            // PLT departments
-            ['PLT', 'PLT-OPS', 'Plantation Manager',   'PLT-MGR',   'G4'],
-            ['PLT', 'PLT-HAR', 'Harvesting Supervisor', 'PLT-HAR-SUP', 'G3'],
-            ['PLT', 'PLT-HAR', 'Harvester',            'PLT-HAR',   'G1'],
+            /* ── HQ · Human Resources ── */
+            ['HQ', 'HR', 'HR Manager',               'HR-MGR',      'G4'],
+            ['HQ', 'HR', 'HR Clerk',                 'HR-CLK',      'G2'],
+            ['HQ', 'HR', 'HR Assistant',             'HR-ASST',     'G1'],
+            ['HQ', 'HR', 'Purchaser Manager',        'PUR-MGR',     'G4'],
+            ['HQ', 'HR', 'Purchaser Assistant Officer', 'PUR-ASST', 'G2'],
+
+            /* ── HQ · Finance & Accounting ── */
+            ['HQ', 'FIN', 'Finance Manager',         'FIN-MGR',     'G4'],
+            ['HQ', 'FIN', 'Accounting Clerk',        'ACC-CLK',     'G2'],
+
+            /* ── HQ · Information Technology ── */
+            ['HQ', 'IT', 'IT Manager',               'IT-MGR',      'G4'],
+            ['HQ', 'IT', 'IT Officer',               'IT-OFF',      'G2'],
+
+            /* ── HQ · Technical ── */
+            ['HQ', 'TEC', 'Stock Keeper',            'TEC-STK',     'G1'],
+            ['HQ', 'TEC', 'GIS Officer',             'TEC-GIS',     'G2'],
+
+            /* ── PLT · Plantation ── */
+            ['PLT', 'PLT-PLA', 'Plantation Clerk',     'PLT-CLK',    'G1'],
+            ['PLT', 'PLT-PLA', 'Assistant Manager',    'PLT-AMGR',   'G3'],
+            ['PLT', 'PLT-PLA', 'Assistant',            'PLT-ASST',   'G2'],
+            ['PLT', 'PLT-PLA', 'Supervisor',           'PLT-SUP',    'G3'],
+            ['PLT', 'PLT-PLA', 'Mando',                'PLT-MND',    'G1'],
+            ['PLT', 'PLT-PLA', 'Field Tracker',        'PLT-TRK',    'G1'],
+            ['PLT', 'PLT-PLA', 'Taper',                'PLT-TAP',    'G1'],
+            ['PLT', 'PLT-PLA', 'General Worker',       'PLT-GW',     'G1'],
+            ['PLT', 'PLT-PLA', 'Fire Crew',            'PLT-FIRE',   'G1'],
+
+            /* ── PLT · Technical ── */
+            ['PLT', 'PLT-TEC', 'Stock Keeper',         'PLT-TEC-STK', 'G1'],
+            ['PLT', 'PLT-TEC', 'GIS Officer',          'PLT-TEC-GIS', 'G2'],
+
+            /* ── PLT · Processing ── */
             ['PLT', 'PLT-PRO', 'Processing Supervisor', 'PLT-PRO-SUP', 'G3'],
-            ['PLT', 'PLT-PRO', 'Process Worker',       'PLT-PRO-W', 'G1'],
+            ['PLT', 'PLT-PRO', 'Process Worker',        'PLT-PRO-W',   'G1'],
+
+            /* ── PLT · Maintenance ── */
             ['PLT', 'PLT-MNT', 'Maintenance Supervisor', 'PLT-MNT-SUP', 'G3'],
-            ['PLT', 'PLT-MNT', 'Maintenance Technician', 'PLT-MNT-T', 'G1'],
+            ['PLT', 'PLT-MNT', 'Maintenance Technician', 'PLT-MNT-TEC', 'G1'],
         ];
+
         foreach ($positions as [$coCode, $deptCode, $name, $posCode, $gradeCode]) {
+            if (!isset($deptIndex[$coCode][$deptCode])) {
+                $this->command?->warn("⚠ Skipped position {$name}: department {$coCode}/{$deptCode} not found");
+                continue;
+            }
             Position::firstOrCreate(
-                ['department_id' => $deptIndex[$coCode][$deptCode], 'code' => $posCode],
+                [
+                    'department_id' => $deptIndex[$coCode][$deptCode],
+                    'code'          => $posCode,
+                ],
                 [
                     'name'         => $name,
                     'job_grade_id' => $gradeIndex[$gradeCode],
