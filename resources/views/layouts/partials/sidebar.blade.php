@@ -1,13 +1,16 @@
-<div class="flex items-center justify-between px-4 h-14 border-b border-slate-800">
+<div class="flex items-center justify-between px-4 h-14 border-b border-emerald-900/50 bg-slate-900">
     <a href="{{ route('dashboard') }}" class="flex items-center gap-2 font-semibold tracking-wide">
         <span
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold">HR</span>
-        <span>HRMS</span>
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold shadow-lg shadow-emerald-500/30">
+            HR
+        </span>
+        <span class="text-white">HRMS</span>
     </a>
-    <button class="md:hidden text-slate-400" @click="mobileOpen=false">&times;</button>
+    <button class="md:hidden text-emerald-400/70 hover:text-emerald-300 transition"
+        @click="mobileOpen=false">&times;</button>
 </div>
 
-<nav class="flex-1 overflow-y-auto px-2 py-4 space-y-1 text-sm">
+<nav class="flex-1 overflow-y-auto px-2 py-4 space-y-1 text-sm bg-slate-900">
 
     @php
         $nav = [
@@ -100,7 +103,7 @@
                 <div x-data="{ open: {{ $active ? 'true' : 'false' }} }">
                     <button @click="open = !open"
                         class="w-full flex items-center justify-between rounded-lg px-3 py-2 transition
-                                   {{ $active ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                                   {{ $active ? 'bg-emerald-600/20 text-emerald-300 border border-emerald-500/30' : 'text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-200' }}">
                         <span class="flex items-center gap-2.5">
                             <x-icon name="{{ $item['icon'] }}" class="h-4 w-4 opacity-80" />
                             <span>{{ $item['label'] }}</span>
@@ -110,13 +113,13 @@
                             <path d="M9 5l7 7-7 7" />
                         </svg>
                     </button>
-                    <div x-show="open" x-cloak class="mt-1 ml-6 border-l border-slate-700 pl-3 space-y-1">
+                    <div x-show="open" x-cloak class="mt-1 ml-6 border-l border-emerald-800/50 pl-3 space-y-1">
                         @foreach ($item['children'] as $child)
                             @if (empty($child['perm']) || auth()->user()->hasPermission($child['perm']))
                                 @if (\Illuminate\Support\Facades\Route::has($child['route']))
                                     <a href="{{ route($child['route']) }}"
                                         class="block rounded-md px-2 py-1.5 text-xs transition
-                                              {{ request()->routeIs($child['route']) ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white hover:bg-slate-800' }}">
+                                              {{ request()->routeIs($child['route']) ? 'bg-emerald-600 text-white font-medium shadow-sm shadow-emerald-500/30' : 'text-slate-400 hover:text-emerald-200 hover:bg-emerald-900/30' }}">
                                         {{ $child['label'] }}
                                     </a>
                                 @endif
@@ -128,7 +131,7 @@
                 @if ($hasRoute)
                     <a href="{{ route($item['route']) }}"
                         class="flex items-center gap-2.5 rounded-lg px-3 py-2 transition
-                              {{ $active ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                              {{ $active ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-500/30' : 'text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-200' }}">
                         <x-icon name="{{ $item['icon'] }}" class="h-4 w-4 opacity-80" />
                         <span>{{ $item['label'] }}</span>
                     </a>
@@ -138,7 +141,7 @@
     @endforeach
 </nav>
 
-<div class="border-t border-slate-800 p-3 text-xs text-slate-500">
-    <div class="truncate">{{ auth()->user()->name }}</div>
-    <div class="truncate text-slate-600">{{ auth()->user()->role?->name ?? 'No Role' }}</div>
+<div class="border-t border-emerald-900/50 p-3 text-xs bg-slate-900">
+    <div class="truncate text-slate-300 font-medium">{{ auth()->user()->name }}</div>
+    <div class="truncate text-emerald-400/70">{{ auth()->user()->role?->name ?? 'No Role' }}</div>
 </div>

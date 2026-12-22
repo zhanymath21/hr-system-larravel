@@ -7,7 +7,10 @@ use App\Http\Controllers\EmployeeDependentController;
 use App\Http\Controllers\EmployeeDocumentController;
 use App\Http\Controllers\EmployeeEducationController;
 use App\Http\Controllers\EmployeeEmergencyContactController;
+use App\Http\Controllers\EmployeeExportController;
+use App\Http\Controllers\EmployeeImportController;
 use App\Http\Controllers\EmployeeWorkExperienceController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -30,6 +33,17 @@ Route::middleware(['auth'])->group(function () {
 
     Route::middleware('permission:employees.view')->group(function () {
         Route::get('employees/directory', [EmployeeController::class, 'directory'])->name('employees.directory');
+    });
+
+    Route::middleware(['auth', 'permission:reports.export'])->group(function () {
+        Route::get('employees/export',  [EmployeeExportController::class, 'form'])->name('employees.export.form');
+        Route::post('employees/export', [EmployeeExportController::class, 'export'])->name('employees.export.run');
+    });
+
+    Route::middleware('permission:employees.create')->group(function () {
+        Route::get('employees/import',              [EmployeeImportController::class, 'showForm'])->name('employees.import.form');
+        Route::get('employees/import/template',     [EmployeeImportController::class, 'downloadTemplate'])->name('employees.import.template');
+        Route::post('employees/import',             [EmployeeImportController::class, 'import'])->name('employees.import.store');
     });
 
     Route::middleware('permission:employees.view')->group(function () {
@@ -56,6 +70,12 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('employees/{employee}/fingerprint', [EmployeeController::class, 'fingerprintImage'])->name('employees.fingerprint');
         Route::get('employees/{employee}/guarantor-fingerprint', [EmployeeController::class, 'guarantorFingerprintImage'])->name('employees.guarantor-fingerprint');
+    });
+
+    Route::middleware(['auth', 'permission:users.manage'])->group(function () {
+        Route::resource('users', UserController::class);
+        Route::get('users/{user}/avatar', [UserController::class, 'avatar'])->name('users.avatar');
+        Route::patch('users/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('users.toggle-active');
     });
 });
 

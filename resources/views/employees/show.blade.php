@@ -6,32 +6,192 @@
     @php
         $tab = request('tab', 'profile');
         $tabs = [
-            'profile' => ['label' => 'Profile', 'icon' => 'user'],
-            'education' => [
-                'label' => 'Education',
-                'icon' => 'academic-cap',
-                'count' => $employee->educations->count(),
-            ],
-            'experience' => [
-                'label' => 'Work Experience',
-                'icon' => 'briefcase',
-                'count' => $employee->workExperiences->count(),
-            ],
-            'emergency' => [
-                'label' => 'Emergency Contacts',
-                'icon' => 'phone',
-                'count' => $employee->emergencyContacts->count(),
-            ],
-            'dependents' => ['label' => 'Dependents', 'icon' => 'users', 'count' => $employee->dependents->count()],
-            'documents' => [
-                'label' => 'Documents',
-                'icon' => 'document-text',
-                'count' => $employee->documents->count(),
-            ],
+            'profile' => ['label' => 'Profile'],
+            'education' => ['label' => 'Education', 'count' => $employee->educations->count()],
+            'experience' => ['label' => 'Work Experience', 'count' => $employee->workExperiences->count()],
+            'emergency' => ['label' => 'Emergency Contacts', 'count' => $employee->emergencyContacts->count()],
+            'dependents' => ['label' => 'Dependents', 'count' => $employee->dependents->count()],
+            'documents' => ['label' => 'Documents', 'count' => $employee->documents->count()],
         ];
     @endphp
 
-    {{-- ═══════════════════ BREADCRUMB ═══════════════════ --}}
+    <style>
+        /* ─── Avatar ─── */
+        .emp-avatar {
+            position: relative;
+            flex-shrink: 0;
+            width: 5rem;
+            height: 5rem;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #0d9488 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.875rem;
+            font-weight: 700;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.45), 0 0 0 4px #ffffff;
+        }
+
+        @media (min-width: 640px) {
+            .emp-avatar {
+                width: 6rem;
+                height: 6rem;
+            }
+        }
+
+        .emp-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ─── Status dot ─── */
+        .emp-status-dot {
+            position: absolute;
+            bottom: -0.25rem;
+            right: -0.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 9999px;
+            border: 4px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .emp-status-dot.active {
+            background: #10b981;
+        }
+
+        .emp-status-dot.probation {
+            background: #f59e0b;
+        }
+
+        .emp-status-dot.resigned {
+            background: #0ea5e9;
+        }
+
+        .emp-status-dot.terminated {
+            background: #f43f5e;
+        }
+
+        .emp-status-dot.default {
+            background: #94a3b8;
+        }
+
+        /* ─── Action buttons wrapper ─── */
+        .emp-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            /* Menjaga tombol tidak stretch vertikal */
+            gap: 0.5rem;
+            flex-shrink: 0;
+            align-self: center;
+            /* Sejajar tengah secara vertikal di header */
+        }
+
+        .emp-actions form {
+            margin: 0;
+            display: inline-flex;
+        }
+
+        .emp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            height: 40px;
+            /* Tinggi seragam & proporsional */
+            padding: 0 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: inherit;
+            line-height: 1;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+            white-space: nowrap;
+        }
+
+        .emp-btn svg {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+
+        .emp-btn:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: #0f172a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        }
+
+        .emp-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        .emp-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ─── Tabs ─── */
+        .emp-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 0.75rem;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            color: #64748b;
+        }
+
+        .emp-tab:hover {
+            color: #1e293b;
+            background: #f8fafc;
+        }
+
+        .emp-tab.active {
+            background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+            color: #047857;
+            border-color: #d1fae5;
+            box-shadow: 0 1px 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .emp-tab-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .emp-tab.active .emp-tab-count {
+            background: #059669;
+            color: #ffffff;
+        }
+    </style>
+
+    {{-- BREADCRUMB --}}
     <nav class="flex items-center gap-1.5 text-sm text-slate-500 mb-4">
         <a href="{{ route('employees.index') }}" class="hover:text-emerald-700 transition-colors">Employees</a>
         <svg class="h-4 w-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -40,40 +200,36 @@
         <span class="text-slate-800 font-medium truncate">{{ $employee->full_name }}</span>
     </nav>
 
-    {{-- ═══════════════════ HERO HEADER ═══════════════════ --}}
+    {{-- HERO HEADER --}}
     <div
         class="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-br from-white via-emerald-50/60 to-white shadow-lg shadow-emerald-500/5">
-        {{-- decorative blobs --}}
         <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-emerald-200/30 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-teal-200/20 blur-3xl"></div>
-
-        {{-- green accent stripe --}}
         <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600"></div>
 
         <div class="relative p-6 sm:p-7">
             <div class="flex flex-col lg:flex-row lg:items-center gap-5">
+
                 {{-- Avatar --}}
                 <div class="relative flex-shrink-0">
-                    <div
-                        class="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-600 text-white flex items-center justify-center text-3xl font-bold overflow-hidden shadow-lg shadow-emerald-500/30 ring-4 ring-white">
+                    <div class="emp-avatar">
                         @if ($employee->profile_photo)
-                            <img src="{{ route('employees.photo', $employee) }}" class="h-full w-full object-cover"
-                                alt="">
+                            <img src="{{ route('employees.photo', $employee) }}" alt="{{ $employee->full_name }}">
                         @else
                             {{ strtoupper(substr($employee->full_name, 0, 1)) }}
                         @endif
                     </div>
                     @if ($employee->employmentStatus)
                         @php
-                            $statusColor = match ($employee->employmentStatus->code) {
-                                'active' => 'bg-emerald-500 ring-emerald-50',
-                                'probation' => 'bg-amber-500 ring-amber-50',
-                                'resigned' => 'bg-sky-500 ring-sky-50',
-                                'terminated' => 'bg-rose-500 ring-rose-50',
-                                default => 'bg-slate-400 ring-slate-50',
+                            $statusClass = match ($employee->employmentStatus->code) {
+                                'active' => 'active',
+                                'probation' => 'probation',
+                                'resigned' => 'resigned',
+                                'terminated' => 'terminated',
+                                default => 'default',
                             };
                         @endphp
-                        <span class="absolute -bottom-1 -right-1 h-5 w-5 rounded-full ring-4 {{ $statusColor }}"
+                        <span class="emp-status-dot {{ $statusClass }}"
                             title="{{ $employee->employmentStatus->name }}"></span>
                     @endif
                 </div>
@@ -94,35 +250,24 @@
                         @endif
                     </div>
 
-                    <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+                    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
                         <span
                             class="inline-flex items-center gap-1.5 font-mono text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md text-xs font-semibold">
-                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M7.5 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75h-1.5M7.5 3.75h9M7.5 3.75v2.25c0 .414.336.75.75.75h7.5a.75.75 0 00.75-.75V3.75M9 12h6M9 15.75h4.5" />
-                            </svg>
                             {{ $employee->employee_id }}
                         </span>
 
                         @if ($employee->department)
                             <span class="inline-flex items-center gap-1.5">
-                                <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                    stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M2.25 21h19.5M4.5 21V5.25A2.25 2.25 0 016.75 3h10.5a2.25 2.25 0 012.25 2.25V21M9 7.5h6M9 11.25h6M9 15h6" />
-                                </svg>
                                 {{ $employee->department->name }}
                             </span>
                         @endif
 
+                        @if ($employee->department && $employee->position)
+                            <span class="text-slate-300">·</span>
+                        @endif
+
                         @if ($employee->position)
                             <span class="inline-flex items-center gap-1.5">
-                                <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                    stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M20.25 14.15v4.098A2.25 2.25 0 0118 20.5h-1.5a2.25 2.25 0 01-2.25-2.25v-4.5a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25zM15.75 20.5H5.25a1.5 1.5 0 01-1.5-1.5V7.5a1.5 1.5 0 011.5-1.5h9.75a1.5 1.5 0 011.5 1.5v13z" />
-                                </svg>
                                 {{ $employee->position->name }}
                             </span>
                         @endif
@@ -130,90 +275,58 @@
                 </div>
 
                 {{-- Actions --}}
-                <div class="flex flex-wrap gap-2 lg:flex-shrink-0">
-                    <x-btn href="{{ route('employees.print-application', $employee) }}" target="_blank" variant="secondary"
-                        icon="file-text">
+                <div class="emp-actions">
+                    <a href="{{ route('employees.print-application', $employee) }}" target="_blank" class="emp-btn">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+                        </svg>
                         Print Application
-                    </x-btn>
-                    @can_perm('employees.edit')
-                    <x-btn href="{{ route('employees.edit', $employee) }}" variant="secondary" icon="pencil">Edit</x-btn>
-                    @endcan_perm
-                    @can_perm('employees.delete')
+                    </a>
+
+                    <a href="{{ route('employees.edit', $employee) }}" class="emp-btn">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                        </svg>
+                        Edit
+                    </a>
+
                     <form method="POST" action="{{ route('employees.destroy', $employee) }}"
                         onsubmit="return confirm('Delete this employee? This action soft-deletes the record.')">
                         @csrf @method('DELETE')
-                        <x-btn type="submit" variant="danger" icon="trash">Delete</x-btn>
+                        <button type="submit" class="emp-btn">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                            </svg>
+                            Delete
+                        </button>
                     </form>
-                    @endcan_perm
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- ═══════════════════ TABS ═══════════════════ --}}
+    {{-- TABS --}}
     <div class="mt-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
         <div class="px-2 sm:px-3 pt-2">
             <nav class="flex gap-1 overflow-x-auto pb-0.5" style="scrollbar-width: thin;">
                 @foreach ($tabs as $key => $meta)
                     @php $isActive = $tab === $key; @endphp
                     <a href="{{ route('employees.show', $employee) . '?tab=' . $key }}"
-                        class="group relative inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 whitespace-nowrap
-                              {{ $isActive
-                                  ? 'bg-gradient-to-b from-emerald-50 to-white text-emerald-700 shadow-sm border border-emerald-100'
-                                  : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50 border border-transparent' }}">
-                        @if (!empty($meta['icon']))
-                            <svg class="h-4 w-4 {{ $isActive ? 'text-emerald-600' : 'text-slate-400 group-hover:text-slate-600' }} transition-colors"
-                                fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                @switch($meta['icon'])
-                                    @case('user')
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                                    @break
-
-                                    @case('academic-cap')
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M4.26 10.147a60.436 60.436 0 00-.491 6.187A2.115 2.115 0 004.8 18.54a49.872 49.872 0 009.34 0 2.115 2.115 0 001.03-2.207 60.302 60.302 0 00-.49-6.187m-10.42 0a3.002 3.002 0 01-1.077-2.058 3 3 0 013-2.95 3 3 0 013 2.95 3.002 3.002 0 01-1.077 2.058m10.42 0a3.002 3.002 0 001.077-2.058 3 3 0 00-3-2.95 3 3 0 00-3 2.95 3.002 3.002 0 001.077 2.058m-10.42 0a51.563 51.563 0 0010.42 0" />
-                                    @break
-
-                                    @case('briefcase')
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M20.25 14.15v4.098A2.25 2.25 0 0118 20.5h-1.5a2.25 2.25 0 01-2.25-2.25v-4.5a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25zM15.75 20.5H5.25a1.5 1.5 0 01-1.5-1.5V7.5a1.5 1.5 0 011.5-1.5h9.75a1.5 1.5 0 011.5 1.5v13z" />
-                                    @break
-
-                                    @case('phone')
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                                    @break
-
-                                    @case('users')
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
-                                    @break
-
-                                    @case('document-text')
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-                                    @break
-                                @endswitch
-                            </svg>
-                        @endif
+                        class="emp-tab {{ $isActive ? 'active' : '' }}">
                         <span>{{ $meta['label'] }}</span>
                         @if (isset($meta['count']))
-                            <span
-                                class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-semibold
-                                         {{ $isActive ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200' }} transition-colors">
-                                {{ $meta['count'] }}
-                            </span>
+                            <span class="emp-tab-count">{{ $meta['count'] }}</span>
                         @endif
                     </a>
                 @endforeach
             </nav>
         </div>
 
-        {{-- subtle divider --}}
         <div class="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
 
-        {{-- Tab content --}}
         <div class="p-5 sm:p-6">
             @if ($tab === 'profile')
                 @include('employees.tabs.profile')

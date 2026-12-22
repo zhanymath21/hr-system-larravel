@@ -697,12 +697,13 @@
                         'Vietnamese' => 'វៀតណាម',
                         'Cham' => 'ចាម',
                         'Indian' => 'ឥណ្ឌា',
+                        'Indian' => 'ម៉ាលេស៊ី',
                         default => $employee->ethnicity ?? '—',
                     } }}
                 </td>
             </tr>
             <tr>
-                <td class="form-label">កម្រិតគោត្រស:</td>
+                <td class="form-label">កម្រិតសិក្សា:</td>
                 <td colspan="3">
                     {{ $employee->primary_school_years ? 'បឋមសិក្សា: ' . $employee->primary_school_years : '' }}
                 </td>
