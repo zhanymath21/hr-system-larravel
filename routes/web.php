@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\CandidateController;
+use App\Http\Controllers\CandidateDocumentController;
+use App\Http\Controllers\CandidateEducationController;
+use App\Http\Controllers\CandidateInterviewController;
+use App\Http\Controllers\CandidatePipelineController;
+use App\Http\Controllers\CandidateWorkExperienceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
@@ -76,6 +82,41 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('users', UserController::class);
         Route::get('users/{user}/avatar', [UserController::class, 'avatar'])->name('users.avatar');
         Route::patch('users/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('users.toggle-active');
+    });
+
+
+    Route::middleware(['auth', 'permission:candidates.view'])->group(function () {
+        // Pipeline (Kanban)
+        Route::get('candidates/pipeline', [CandidatePipelineController::class, 'index'])->name('candidates.pipeline');
+        Route::patch('candidates/{candidate}/status', [CandidatePipelineController::class, 'updateStatus'])->name('candidates.status.update');
+
+        // Interviews (cross-candidate)
+        Route::get('interviews', [CandidateInterviewController::class, 'indexAll'])->name('candidates.interviews.index');
+
+        // Resource CRUD (must come AFTER /pipeline and /interviews)
+        Route::resource('candidates', CandidateController::class);
+
+        // Sub-sections
+        Route::post('candidates/{candidate}/educations',        [CandidateEducationController::class, 'store'])->name('candidates.educations.store');
+        Route::delete('candidates/{candidate}/educations/{education}', [CandidateEducationController::class, 'destroy'])->name('candidates.educations.destroy');
+
+        Route::post('candidates/{candidate}/work-experiences',  [CandidateWorkExperienceController::class, 'store'])->name('candidates.work-experiences.store');
+        Route::delete('candidates/{candidate}/work-experiences/{experience}', [CandidateWorkExperienceController::class, 'destroy'])->name('candidates.work-experiences.destroy');
+
+        Route::post('candidates/{candidate}/documents',         [CandidateDocumentController::class, 'store'])->name('candidates.documents.store');
+        Route::get('candidates/{candidate}/documents/{document}/download', [CandidateDocumentController::class, 'download'])->name('candidates.documents.download');
+        Route::get('candidates/{candidate}/documents/{document}/preview',  [CandidateDocumentController::class, 'preview'])->name('candidates.documents.preview');
+        Route::delete('candidates/{candidate}/documents/{document}', [CandidateDocumentController::class, 'destroy'])->name('candidates.documents.destroy');
+
+        Route::post('candidates/{candidate}/interviews',        [CandidateInterviewController::class, 'store'])->name('candidates.interviews.store');
+        Route::patch('candidates/{candidate}/interviews/{interview}/result', [CandidateInterviewController::class, 'updateResult'])->name('candidates.interviews.result');
+        Route::delete('candidates/{candidate}/interviews/{interview}', [CandidateInterviewController::class, 'destroy'])->name('candidates.interviews.destroy');
+    });
+
+    // Convert-to-employee — separate permission
+    Route::middleware(['auth', 'permission:candidates.convert'])->group(function () {
+        Route::get('candidates/{candidate}/convert', [CandidateController::class, 'convertForm'])->name('candidates.convert.form');
+        Route::post('candidates/{candidate}/convert', [CandidateController::class, 'convert'])->name('candidates.convert.store');
     });
 });
 

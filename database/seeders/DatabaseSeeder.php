@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             OrganizationSeeder::class,     // NEW
             EmployeeSeeder::class,         // NEW
             EmployeeChildSeeder::class,    // NEW
+            CandidateSeeder::class,
         ]);
     }
 }
