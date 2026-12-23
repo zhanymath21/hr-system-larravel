@@ -934,7 +934,7 @@
                 <td class="center" style="width: 25%;">
                     <span
                         class="checkbox-box {{ $employee->marital_status === 'married' ? 'checkbox-checked' : '' }}"></span>
-                    របៀបការ
+                    រៀបការ
                 </td>
                 <td class="center" style="width: 25%;">
                     <span
