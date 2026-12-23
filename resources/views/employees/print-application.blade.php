@@ -939,7 +939,7 @@
                 <td class="center" style="width: 25%;">
                     <span
                         class="checkbox-box {{ in_array($employee->marital_status, ['widowed', 'divorced']) ? 'checkbox-checked' : '' }}"></span>
-                    ពោះម៉ាយ/ម៉េម៉ាយ
+                    ពោះម៉ាយ/មេម៉ាយ
                 </td>
                 <td class="center" style="width: 25%;">
                     <span

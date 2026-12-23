@@ -85,11 +85,9 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            /* Menjaga tombol tidak stretch vertikal */
             gap: 0.5rem;
             flex-shrink: 0;
             align-self: center;
-            /* Sejajar tengah secara vertikal di header */
         }
 
         .emp-actions form {
@@ -103,7 +101,6 @@
             justify-content: center;
             gap: 0.5rem;
             height: 40px;
-            /* Tinggi seragam & proporsional */
             padding: 0 1rem;
             border-radius: 0.75rem;
             font-size: 0.875rem;
@@ -189,9 +186,33 @@
             background: #059669;
             color: #ffffff;
         }
+
+        /* ─── Accommodation pill ─── */
+        .emp-accom-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .emp-accom-inside {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .emp-accom-outside {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
     </style>
 
-    {{-- BREADCRUMB --}}
+    {{-- ═════════════════ BREADCRUMB ═════════════════ --}}
     <nav class="flex items-center gap-1.5 text-sm text-slate-500 mb-4">
         <a href="{{ route('employees.index') }}" class="hover:text-emerald-700 transition-colors">Employees</a>
         <svg class="h-4 w-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -200,7 +221,7 @@
         <span class="text-slate-800 font-medium truncate">{{ $employee->full_name }}</span>
     </nav>
 
-    {{-- HERO HEADER --}}
+    {{-- ═════════════════ HERO HEADER ═════════════════ --}}
     <div
         class="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-br from-white via-emerald-50/60 to-white shadow-lg shadow-emerald-500/5">
         <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-emerald-200/30 blur-3xl"></div>
@@ -271,6 +292,17 @@
                                 {{ $employee->position->name }}
                             </span>
                         @endif
+
+                        {{-- ▼ ស្នាក់នៅ (Accommodation) — hero badge ▼ --}}
+                        @if ($employee->accommodation)
+                            <span class="text-slate-300">·</span>
+                            @if ($employee->accommodation === 'inside')
+                                <span class="emp-accom-pill emp-accom-inside">🏢 ស្នាក់ក្នុងក្រុមហ៊ុន</span>
+                            @elseif ($employee->accommodation === 'outside')
+                                <span class="emp-accom-pill emp-accom-outside">🏠 ស្នាក់ក្រៅក្រុមហ៊ុន</span>
+                            @endif
+                        @endif
+                        {{-- ▲ end accommodation ▲ --}}
                     </div>
                 </div>
 
@@ -308,7 +340,7 @@
         </div>
     </div>
 
-    {{-- TABS --}}
+    {{-- ═════════════════ TABS ═════════════════ --}}
     <div class="mt-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
         <div class="px-2 sm:px-3 pt-2">
             <nav class="flex gap-1 overflow-x-auto pb-0.5" style="scrollbar-width: thin;">

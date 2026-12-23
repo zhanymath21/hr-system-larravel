@@ -209,7 +209,7 @@
 
         </div>
 
-        {{-- Guarantor Identity ── full width below fingerprints --}}
+        {{-- Guarantor Identity --}}
         <div class="mt-6 pt-4 border-t border-slate-100">
             <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">
                 ព័ត៌មានអ្នកធានា (Guarantor Information)
@@ -263,6 +263,29 @@
                 <x-form.textarea name="permanent_address" label="Permanent Address" :value="$val('permanent_address')"
                     rows="2" />
             </div>
+
+            {{-- ▼ Field baru: ស្នាក់នៅ (accommodation) ▼ --}}
+            <div class="mt-4 pt-4 border-t border-slate-100">
+                <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">
+                    ស្នាក់នៅ (Accommodation)
+                </h4>
+                <div class="flex flex-wrap items-center gap-6">
+                    <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+                        <input type="radio" name="accommodation" value="inside"
+                            class="text-emerald-600 focus:ring-emerald-500" @checked(old('accommodation', $editing ? $employee->accommodation : '') === 'inside')>
+                        <span>ស្នាក់ក្នុងក្រុមហ៊ុន</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+                        <input type="radio" name="accommodation" value="outside"
+                            class="text-emerald-600 focus:ring-emerald-500" @checked(old('accommodation', $editing ? $employee->accommodation : '') === 'outside')>
+                        <span>ស្នាក់ក្រៅក្រុមហ៊ុន</span>
+                    </label>
+                </div>
+                @error('accommodation')
+                    <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                @enderror
+            </div>
+            {{-- ▲ End of accommodation field ▲ --}}
         </div>
     </x-card>
 

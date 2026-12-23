@@ -52,6 +52,7 @@ class Employee extends Model
         'primary_phone',
         'secondary_phone',
         'current_address',
+        'accommodation',
         'permanent_address',
         'province',
         'district',
@@ -185,6 +186,15 @@ class Employee extends Model
             ->when($filters['status_id'] ?? null,     fn($q, $v) => $q->where('employment_status_id', $v))
             ->when($filters['gender'] ?? null,        fn($q, $v) => $q->where('gender', $v))
             ->when($filters['company_id'] ?? null,    fn($q, $v) => $q->where('company_id', $v));
+    }
+
+    public function getAccommodationLabelAttribute(): string
+    {
+        return match ($this->accommodation) {
+            'inside'  => 'ស្នាក់ក្នុងក្រុមហ៊ុន',
+            'outside' => 'ស្នាក់ក្រៅក្រុមហ៊ុន',
+            default   => '—',
+        };
     }
 
     protected static function booted(): void

@@ -46,6 +46,7 @@ class UpdateEmployeeRequest extends FormRequest
             'primary_phone'       => ['nullable', 'string', 'max:30'],
             'secondary_phone'     => ['nullable', 'string', 'max:30'],
             'current_address'     => ['nullable', 'string'],
+            'accommodation' => ['nullable', 'in:inside,outside'],
             'permanent_address'   => ['nullable', 'string'],
             'province'            => ['nullable', 'string', 'max:100'],
             'district'            => ['nullable', 'string', 'max:100'],

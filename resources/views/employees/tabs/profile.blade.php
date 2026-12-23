@@ -13,8 +13,8 @@
                     ($employee->date_of_birth ? ' (Age ' . $employee->date_of_birth->age . ')' : ''),
                 'Place of Birth' => $employee->place_of_birth,
                 'Nationality' => $employee->nationality,
-                'Ethnicity' => $employee->ethnicity, // ← tambah
-                'Religion' => $employee->religion, // ← tambah
+                'Ethnicity' => $employee->ethnicity,
+                'Religion' => $employee->religion,
                 'Marital Status' => ucfirst($employee->marital_status ?? '—'),
                 'Marital Status (Form)' => ucfirst($employee->marital_status_detail ?? '—'),
             ],
@@ -42,6 +42,12 @@
                 'Country' => $employee->country,
                 'Current Address' => $employee->current_address,
                 'Permanent Address' => $employee->permanent_address,
+                // ▼ Accommodation (ស្នាក់នៅ) ▼
+                'ស្នាក់នៅ (Accommodation)' => match ($employee->accommodation) {
+                    'inside' => 'ស្នាក់ក្នុងក្រុមហ៊ុន',
+                    'outside' => 'ស្នាក់ក្រៅក្រុមហ៊ុន',
+                    default => null,
+                },
             ],
         ],
         [
