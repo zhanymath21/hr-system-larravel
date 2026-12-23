@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AssetController;
+use App\Http\Controllers\AssetHistoryController;
 use App\Http\Controllers\CandidateController;
 use App\Http\Controllers\CandidateDocumentController;
 use App\Http\Controllers\CandidateEducationController;
@@ -117,6 +119,15 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['auth', 'permission:candidates.convert'])->group(function () {
         Route::get('candidates/{candidate}/convert', [CandidateController::class, 'convertForm'])->name('candidates.convert.form');
         Route::post('candidates/{candidate}/convert', [CandidateController::class, 'convert'])->name('candidates.convert.store');
+    });
+
+    Route::middleware(['auth', 'permission:inventory.manage'])->group(function () {
+        Route::resource('inventory/assets', AssetController::class)
+            ->names('inventory.assets')
+            ->parameters(['assets' => 'asset']);
+
+        Route::post('inventory/assets/{asset}/histories',         [AssetHistoryController::class, 'store'])->name('inventory.assets.histories.store');
+        Route::delete('inventory/assets/{asset}/histories/{history}', [AssetHistoryController::class, 'destroy'])->name('inventory.assets.histories.destroy');
     });
 });
 

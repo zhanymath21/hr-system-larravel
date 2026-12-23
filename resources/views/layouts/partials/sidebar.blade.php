@@ -61,6 +61,17 @@
                 ],
             ],
             [
+                'label' => 'Inventory',
+                'route' => 'inventory.assets.index',
+                'pattern' => 'inventory*',
+                'perm' => 'inventory.manage',
+                'icon' => 'building',
+                'children' => [
+                    ['label' => 'All Assets', 'route' => 'inventory.assets.index'],
+                    ['label' => 'Add Asset', 'route' => 'inventory.assets.create'],
+                ],
+            ],
+            [
                 'label' => 'Reports',
                 'route' => 'reports.index',
                 'pattern' => 'reports*',

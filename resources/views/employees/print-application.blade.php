@@ -934,12 +934,12 @@
                 <td class="center" style="width: 25%;">
                     <span
                         class="checkbox-box {{ $employee->marital_status === 'married' ? 'checkbox-checked' : '' }}"></span>
-                    លោក/លោកស្រី
+                    របៀបការ
                 </td>
                 <td class="center" style="width: 25%;">
                     <span
                         class="checkbox-box {{ in_array($employee->marital_status, ['widowed', 'divorced']) ? 'checkbox-checked' : '' }}"></span>
-                    ពោះម៉ាយ
+                    ពោះម៉ាយ/ម៉េម៉ាយ
                 </td>
                 <td class="center" style="width: 25%;">
                     <span
@@ -957,7 +957,7 @@
                 <th style="width: 15%;">ថ្ងៃខែឆ្នាំកំណើត</th>
                 <th style="width: 20%;">អាសយដ្ឋាន</th>
                 <th style="width: 15%;">មុខរបរ</th>
-                <th style="width: 15%;">ការគាំទ្រ</th>
+                <th style="width: 15%;">ទំនាក់ទំនង</th>
             </tr>
             @forelse ($employee->dependents->take(5) as $index => $dep)
                 <tr>
@@ -973,14 +973,25 @@
                     <td>{{ $dep->address }}</td>
                     <td>{{ $dep->occupation ?: '—' }}</td>
                     <td class="center">
-                        <div class="pill-group">
-                            <span class="pill pill-yes {{ $dep->is_financially_dependent ? 'active' : '' }}">
-                                <span class="dot">✓</span> គាំទ្រ
-                            </span>
-                            <span class="pill pill-no {{ !$dep->is_financially_dependent ? 'active' : '' }}">
-                                <span class="dot">✕</span> មិនគាំទ្រ
-                            </span>
-                        </div>
+                        @php
+                            $relationLabels = [
+                                'spouse' => 'ប្រពន្ធ/ប្តី',
+                                'husband' => 'ប្តី',
+                                'wife' => 'ប្រពន្ធ',
+                                'son' => 'កូនប្រុស',
+                                'daughter' => 'កូនស្រី',
+                                'child' => 'កូន',
+                                'father' => 'ឪពុក',
+                                'mother' => 'ម្តាយ',
+                                'other' => 'ផ្សេងៗ',
+                            ];
+                            $rel = $dep->relationship ?? '';
+                            $relLabel = $relationLabels[$rel] ?? ($rel ?: '—');
+                        @endphp
+                        <span
+                            style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:9999px;font-size:9.5px;font-weight:600;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;white-space:nowrap;">
+                            {{ $relLabel }}
+                        </span>
                     </td>
                 </tr>
             @empty
@@ -997,10 +1008,10 @@
                         <td></td>
                         <td></td>
                         <td class="center">
-                            <div class="pill-group">
-                                <span class="pill pill-yes"><span class="dot">✓</span> គាំទ្រ</span>
-                                <span class="pill pill-no"><span class="dot">✕</span> មិនគាំទ្រ</span>
-                            </div>
+                            <span
+                                style="display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:9999px;font-size:9.5px;font-weight:600;background:#f1f5f9;color:#94a3b8;border:1px solid #e2e8f0;white-space:nowrap;">
+                                —
+                            </span>
                         </td>
                     </tr>
                 @endfor
@@ -1034,6 +1045,16 @@
                 <td colspan="3">{{ $employee->province }}</td>
                 <td class="form-label">លេខទូរស័ព្ទ:</td>
                 <td colspan="3">{{ $employee->primary_phone }}</td>
+            </tr>
+            <tr>
+                <td class="form-label">ស្នាក់នៅ:</td>
+                <td colspan="7">
+                    <span
+                        class="checkbox-box {{ $employee->accommodation === 'inside' ? 'checkbox-checked' : '' }}"></span>
+                    ស្នាក់ក្នុងក្រុមហ៊ុន
+                    <span class="checkbox-box {{ $employee->accommodation === 'outside' ? 'checkbox-checked' : '' }}"
+                        style="margin-left: 15px;"></span> ស្នាក់ក្រៅក្រុមហ៊ុន
+                </td>
             </tr>
         </table>
 
@@ -1100,17 +1121,11 @@
         </div>
     </div>
 
-    {{-- ═════════════════ DOWNLOAD PDF SCRIPT ═════════════════ --}}
     <script>
         function downloadPDF() {
-            // Set title sementara agar nama file PDF rapi (bukan URL)
             const originalTitle = document.title;
             document.title = 'Job Application - {{ $employee->employee_id }} - {{ $employee->full_name }}';
-
-            // Trigger dialog "Save as PDF" / Print
             window.print();
-
-            // Kembalikan title setelah print dialog selesai
             setTimeout(() => {
                 document.title = originalTitle;
             }, 1000);
